@@ -3,6 +3,7 @@
 Before training, `hw_freq` and `cw_freq` data of each case are downscaled to a 50\*50 spatial grid with an annual temporal resolution.
 `tas` and `pr` data are downscaled to a 52\*52 spatial grid on a monthly temporal resolution. Results of 1-to-1 Pearson Correlation performed for each pair of two variables in the input set are collected here
 
+
 ![Pearson Correlation](https://github.com/zjmagou/MLYPGrain2024/assets/165925089/6493c5e0-1a1a-46a4-8b2f-a0325949a129)
 _Pearson Correlation between Input Variables in the Dataset Used for Training & Testing of the RF Regressor. Each value in the code of a meteorological variable is listed in a distinct column (order-aware) and applied Pearson correlation accordingly._
 
@@ -28,7 +29,7 @@ $$
 
 | `n_estimators`                          | `max_depth`                | `min_samples_split`    | `min_samples_leaf`  | `ccp_alpha` |
 |-------------|-----------------------------------------|--------------------------|----------------------|---|
-| \{ $x: 200 ≤ x ≤ 750, 25\|x, x ∈ ℕ$ \}       | {None, 10, 20, \\ 30, 40, 50}     | {2, 4, 6, 8, 10}           | {1, 2, 4}  | {0.0, 0.001, 0.01, 0.1, 0.2} |
+| \{ $x: 200 ≤ x ≤ 750, 25\|x, x ∈ ℕ$ \}       | {None, 10, 20, 30, 40, 50}     | {2, 4, 6, 8, 10}           | {1, 2, 4}  | {0.0, 0.001, 0.01, 0.1, 0.2} |
 
 
 ## Convolutional Autoencoder
