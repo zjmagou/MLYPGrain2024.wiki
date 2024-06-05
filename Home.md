@@ -1,13 +1,13 @@
-![Provincial-level Administrative boundaries and Hydrography of the Mid-Lower Yangtze Plains (MLYP) and surrounding areas. MLYP provinces with a solid fill are those from which the study's data will be obtained.](https://github.com/zjmagou/MLYPGrain2024/assets/165925089/f28663c9-964b-424a-9906-6e253a47c3d1)
+![study area](https://github.com/zjmagou/MLYPGrain2024/assets/165925089/f28663c9-964b-424a-9906-6e253a47c3d1)
+As in the figure above, our area of study encompass MLYP provinces with a solid fill. Shanghai (CN031) is left out of the study not only because its jurisdictional area is a mega-city (larger than municipal-level cities but significantly smaller than provinces) but also due to its apparent inclination toward a financial-centric, non-agricultural economy.
 
-Shanghai (CN031) is left out of the study not only because its jurisdictional area is a mega-city (larger than municipal-level cities but significantly smaller than provinces) but also due to its apparent inclination toward a financial-centric, non-agricultural economy.
-
-# Model Training and Hyperparameter Tuning {#sect:tuning}
+# Model Training and Hyperparameter Tuning
 
 Before training, `hw_freq` and `cw_freq` data of each case are downscaled to a 50\*50 spatial grid with an annual temporal resolution.
 `tas` and `pr` data are downscaled to a 52\*52 spatial grid on a monthly temporal resolution. Results of 1-to-1 Pearson Correlation performed for each pair of two variables in the input set are collected here
 
-![Pearson Correlation between Input Variables in the Dataset Used for Training & Testing of the RF Regressor. Each value in the code of a meteorological variable is listed in a distinct column (order-aware) and applied Pearson correlation accordingly.](https://github.com/zjmagou/MLYPGrain2024/assets/165925089/6493c5e0-1a1a-46a4-8b2f-a0325949a129)
+![Pearson Correlation](https://github.com/zjmagou/MLYPGrain2024/assets/165925089/6493c5e0-1a1a-46a4-8b2f-a0325949a129)
+_Pearson Correlation between Input Variables in the Dataset Used for Training & Testing of the RF Regressor. Each value in the code of a meteorological variable is listed in a distinct column (order-aware) and applied Pearson correlation accordingly._
 
 In this study, grid search is used to optimize hyperparameters of the sAE, the stAE, and the RF regression. It is implemented by designating a set of candidate values $S_{j}$, listed in Table [\[tab:hypsearch\]](#tab:hypsearch){reference-type="ref" reference="tab:hypsearch"}, for the $j$-th hyperparameter. With these sets, the search grid $G_{M}$ for model $M$ is defined as the Cartesian product of the respective sets of all $n$ parameters tuned, i.e.,
 
