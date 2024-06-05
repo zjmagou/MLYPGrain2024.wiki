@@ -88,7 +88,7 @@ For each combination of hyperparameter values in $\mathbf{G}_\text{RF}$, model p
 
 RF regression (a) $k$-fold cross-validation criterion (MAPE) and (b) model performance criterion ($D$) over combinations of `n_estimators` (Total Number of Trees) and `max_depth` (Maximum Tree Depth) searched in the hyperparameter optimization process. Other hyperparameters have been optimized. The vertical line denotes selected `n_estimators` and `max_depth`.
 
-# Eventual Result
+# Reconstruction of Historical Grain Yield with Model
 
 ![rf](https://github.com/zjmagou/MLYPGrain2024/assets/165925089/1325fd20-3a74-4ac5-a031-563b0648278b)
 
