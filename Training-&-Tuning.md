@@ -66,18 +66,18 @@ For each combination of hyperparameter values in $\mathbf{G}_\text{RF}$, model p
 |----------------|-------------|---------------------|--------------------|-------------|
 | 500            | 20          | 2                   | 1                  | 0.0         |
 
-![RF Expected and Observed Grain Yield for Each MLYP Province. In the
+#### Grid Search Visualization
+
+![rf3d](https://github.com/zjmagou/MLYPGrain2024/assets/165925089/02ea8631-9eaf-4f9f-8739-c6c85709bf32)
+
+RF regression (a) $k$-fold cross-validation criterion (MAPE) and (b) model performance criterion ($D$) over combinations of `n_estimators` (Total Number of Trees) and `max_depth` (Maximum Tree Depth) searched in the hyperparameter optimization process. Other hyperparameters have been optimized. The vertical line denotes selected `n_estimators` and `max_depth`.
+
+# Eventual Result
+
+![rf](https://github.com/zjmagou/MLYPGrain2024/assets/165925089/1325fd20-3a74-4ac5-a031-563b0648278b)
+
+RF Expected and Observed Grain Yield for Each MLYP Province. In the
 observation scatter, the darker dots are members of the training dataset
 while the lighter are in the testing set. The line represents the
 expected grain yield predicted by the RF
-regressor.](figs/rf.png){#fig:e-o width="0.95\\linewidth"}
-
-![sAE Model Architecture](figs/2dfrmwork.png){#fig:sAEarch
-width="0.8\\linewidth"}
-
-![stAE Model Architecture](figs/3dfrmwork.png){#fig:stAEarch
-width="\\linewidth"}
-
-![Taylor Diagram of CMIP6 Historical Model Reconstructions of
-Meteorological Variables in MLYP through
-1980-2014.](figs/taylorNew.png){#fig:taylor width="\\linewidth"}
+regressor.
