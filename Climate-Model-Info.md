@@ -58,7 +58,7 @@ the performance of downscaled GCMs, standard deviation of each variable
 and the data's Pearson correlation with the original datasets are
 plotted onto a polar grid below.
 
-![taylorNew](https://github.com/zjmagou/MLYPGrain2024/assets/165925089/b9e3e8b5-9e9b-4f3a-b292-55760a96eb5a)
+<img src="https://github.com/zjmagou/MLYPGrain2024/assets/165925089/b9e3e8b5-9e9b-4f3a-b292-55760a96eb5a" alt="taylorNew" width="800"/>
 
 Overall, the 25-model ensemble excels at reconstructing historical mean, minimum and maximum temperatures while demonstrating a degree of deviation from the precipitation dataset used, with the ensemble uniformly having a correlation over 0.8 with the
 observation datasets. However, the models are systemically biased. The
