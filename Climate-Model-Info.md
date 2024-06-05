@@ -3,10 +3,19 @@
 The Shared Socioeconomic Pathways outline several different pathways
 based on varying degrees of socio-economic challenges to mitigation and
 adaptation. These scenarios range from sustainable development to
-regional rivalry and fragmentation [@Bond2022]. SSPs are integral to the
+regional rivalry and fragmentation (Bond, 2022). SSPs are integral to the
 ScenarioMIP activity of CMIP6, providing narratives that guide the
 projection of future emissions and land use in the models. The list of
 SSPs included in this study is reproduced here.
+
+| ID         | Activity       | Experiment                                            | Start Year | End Year | Description                                                                                                                                                                 |
+|------------|----------------|-------------------------------------------------------|------------|----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| historical | CMIP           | all-forcing simulation of the recent past             | 1850       | 2014     | CMIP6 historical.                                                                                                                                                          |
+| SSP126     | ScenarioMIP    | update of RCP2.6 based on SSP1                        | 2015       | 2100     | Future scenario with low radiative forcing by the end of the century. Following approximately RCP2.6 global forcing pathway but with new forcing based on SSP1. Concentration-driven. |
+| SSP245     | ScenarioMIP    | update of RCP4.5 based on SSP2                        | 2015       | 2100     | Future scenario with medium radiative forcing by the end of the century. Following approximately RCP4.5 global forcing pathway but with new forcing based on SSP2. Concentration-driven. |
+| SSP370     | ScenarioMIP, AerChemMIP | gap-filling scenario reaching 7.0°C based on SSP3 | 2015       | 2100     | Future scenario with high radiative forcing by the end of the century. Reaches about 7.0 W/m² by 2100; fills a gap in RCP forcing pathways between 6.0 and 8.5 W/m². Concentration-driven. |
+| SSP585     | ScenarioMIP    | update of RCP8.5 based on SSP5                        | 2015       | 2100     | Future scenario with high radiative forcing by the end of the century. Following approximately RCP8.5 global forcing pathway but with new forcing based on SSP5. Concentration-driven. |
+
 
 # Info on NEX-GDDP-CMIP6
 
