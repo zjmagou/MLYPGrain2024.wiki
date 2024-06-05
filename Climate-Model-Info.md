@@ -1,5 +1,3 @@
-# Information on CMIP6 GCM Used
-
 # General Info on Shared Socioeconomic Pathways
 
 The Shared Socioeconomic Pathways outline several different pathways
