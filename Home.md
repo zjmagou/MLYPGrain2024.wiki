@@ -1,1 +1,3 @@
-TBD
+![study area](https://github.com/zjmagou/MLYPGrain2024/assets/165925089/f28663c9-964b-424a-9906-6e253a47c3d1)
+
+As in the figure above, our area of study encompass MLYP provinces with a solid fill. Shanghai (CN031) is left out of the study not only because its jurisdictional area is a mega-city (larger than municipal-level cities but significantly smaller than provinces) but also due to its apparent inclination toward a financial-centric, non-agricultural economy.
