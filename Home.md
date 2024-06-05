@@ -16,110 +16,55 @@ G_{M} = S_{1,M} \times S_{2,M} \times \cdots \times S_{n-1,M} \times S_{n,M}
 $$
 
 
-## Convolutional Autoencoder {#sect:AEtrain}
+## Convolutional Autoencoder
 
-The ConvAE training/validation set is divided at a 9:1 ratio, and minimum validation loss is computed at each $\mathbf{G}_{\text{sAE}}$ and $\mathbf{G}_\text{stAE}$, for the respective climate variable. The hyperparameter combination with which the minimum of validation loss is minimized is selected as the final hyperparameters for stAE:pr, sAE:hwave and sAE:cwave. Due to a different behavior of stAE:tas, the combination at which stAE:tas starts stable and gradually becomes volatile is selected for this model. Training losses over epochs at the optimum learning rate of each ConvAE are plotted here.
+The ConvAE training/validation set is divided at a 9:1 ratio, and minimum validation loss is computed at each $G_{\text{sAE}}$ and $G_\text{stAE}$, for the respective climate variable. The hyperparameter combination with which the minimum of validation loss is minimized is selected as the final hyperparameters for stAE:pr, sAE:hwave and sAE:cwave. Due to a different behavior of stAE:tas, the combination at which stAE:tas starts stable and gradually becomes volatile is selected for this model. Training losses over epochs at the optimum learning rate of each ConvAE are plotted here.
 
-![AEloss](https://github.com/zjmagou/MLYPGrain2024/assets/165925089/96695ce2-6666-4ab1-80cb-0176cf3b4b52)
+![AEloss]()
 
 
-sAE and stAE architectures are implemented with PyTorch and trained separately for each meteorological variable of interest. Each ConvAE is trained with 32-sample batches. Various learning rates are experimented with an excessively large number of epochs that guarantees overfitting with the current sample to observe the behavior of the training and validation sets. The optimal result of this experiment is recorded. Since the resolution of the grid data is not immensely high, 1000 epochs are trained for each ConvAE. For stAE:pr, sAE:hwave and sAE:cwave, the loss is relatively stable across epochs, and the `n_epochs` at which the certain ConvAE's testing Loss is minimized is in the discrete search space $\{x: x \leq 1000, 10|x, x \in \mathbb{N}\}$. As of stAE:tas, whilst the training losses of both the training and testing datasets decline over time, the loss becomes highly volatile after approximately
-400 epochs trained. Final training loop hyperparameters used for each ConvAE are listed in Table [\[tab:aehype\]](#tab:aehype){reference-type="ref"
-reference="tab:aehype"}.
+sAE and stAE architectures are implemented with PyTorch and trained separately for each meteorological variable of interest. Each ConvAE is trained with 32-sample batches. Various learning rates are experimented with an excessively large number of epochs that guarantees overfitting with the current sample to observe the behavior of the training and validation sets. The optimal result of this experiment is recorded. Since the resolution of the grid data is not immensely high, 1000 epochs are trained for each ConvAE.
 
-## Random Forest
+For stAE:pr, sAE:hwave and sAE:cwave, the loss is relatively stable across epochs, and the `n_epochs` at which the certain ConvAE's testing Loss is minimized is in the discrete search space $\{x: x \leq 1000, 10|x, x \in \mathbb{N}\}$. As of stAE:tas, whilst the training losses of both the training and testing datasets decline over time, the loss becomes highly volatile after approximately 400 epochs trained.
 
-$\text{MAPE}$ is a measure of the quality of an estimator. It is
-comparable across different scales as it quantifies error by percentage
-rather than absolute value. $\text{MAPE}$ assesses prediction error and
-model accuracy. Mathematically, the $\text{MAPE}$ for a particular
+Final training loop hyperparameters used for each ConvAE are listed in this table below.
+
+#### Autoencoder Training Hyperparameters
+
+| Variable | Batch Size | `n_epochs` | Learning Rate | Code Size |
+|----------|------------|------------|---------------|-----------|
+| tas      | 32         | 380        | 8e-5          | 8         |
+| pr       | 32         | 390        | 1e-4          | 8         |
+| hwave    | 32         | 210        | 1.5e-4        | 8         |
+| cwave    | 32         | 230        | 1.5e-4        | 8         |
+
+## Random Forest Tuning and Evaluation
+
+$\text{MAPE}$ is a measure of the quality of an estimator. It is comparable across different scales as it quantifies error by percentage
+rather than absolute value. $\text{MAPE}$ assesses prediction error and model accuracy. Mathematically, the $\text{MAPE}$ for a particular
 observation $y_i$ is defined as:
 
-$$\text{MAPE} = ( \frac{1}{n} \sum_{j=1}^{n} \text{abs}( \frac{y_i - \hat{y}_i}{y_i} )) \times 100\%$$
-where $n$ is the number of observations, $y_i$ the true response for the
-$i$-th observation and $\hat{y}_i$ the model response for the $i$-th
-observation. Similar to other types of mean error, a lower MAPE
-indicates better model accuracy.
+$$\text{MAPE} = ( \frac{1}{n} \sum_{j=1}^{n} \text{abs}( \frac{y_i - \hat{y}_i}{y_i} )) \times 100\%$$ where $n$ is the number of observations, $y_i$ the true response for the $i$-th observation and $\hat{y}_i$ the model response for the $i$-th observation. Similar to other types of mean error, a lower MAPE indicates better model accuracy.
 
-$\text{EVar}$ is used to quantify data spread. Generally, the explained
-variance score can be written with the terms $y_i$ and $\hat{y}_i$ as
-follows,
+$\text{EVar}$ is used to quantify data spread. Generally, the explained variance score can be written with the terms $y_i$ and $\hat{y}_i$ as follows,
 
 $$\text{EVar} = 1 - \frac{\text{Var}(y_i - \hat{y}_i)}{\text{Var}(y_i)}$$
-where $\text{Var}()$ indicates variance. The explained variance score
-ranges from 0 to 1, where 1 indicates perfect prediction. $\text{EVar}$
-is also interpreted as the proportion of variance in the dependent
-variable that is predictable from the independent variables.
+where $\text{Var}()$ indicates variance. The explained variance score ranges from 0 to 1, where 1 indicates perfect prediction. $\text{EVar}$
+is also interpreted as the proportion of variance in the dependent variable that is predictable from the independent variables.
 
-Consider a set of independent observations $Y_1, Y_2, ..., Y_n$ which
-are modeled as Poisson distributed with respective means
-$\mu_1, \mu_2, ..., \mu_n$. In this context, the Poisson deviance is
-defined as twice the difference between the log-likelihood of the
-saturated model (a model with as many parameters as data points,
-perfectly predicting the observed data) and the log-likelihood of the
-proposed model. Mathematically, it is expressed as:
+Consider a set of independent observations $Y_1, Y_2, ..., Y_n$ which are modeled as Poisson distributed with respective means $\mu_1, \mu_2, ..., \mu_n$. In this context, the Poisson deviance is defined as twice the difference between the log-likelihood of the saturated model (a model with as many parameters as data points, perfectly predicting the observed data) and the log-likelihood of the proposed model. Mathematically, it is expressed as:
 
 $$D = 2 \sum_{i=1}^{n} \left[ y_i \log\left(\frac{y_i}{\mu_i}\right) - (y_i - \mu_i) \right]$$
 
-Here, $y_i$ denotes the observed count and $\mu_i$ the expected count
-under the model for the $i$-th observation. The term
-$y_i \log(y_i/\mu_i)$ arises from the log-likelihood of the saturated
-model, and $(y_i - \mu_i)$ represents the contribution of each
-observation to the log-likelihood of the proposed Poisson model.
+Here, $y_i$ denotes the observed count and $\mu_i$ the expected count under the model for the $i$-th observation. The term $y_i \log(y_i/\mu_i)$ arises from the log-likelihood of the saturated model, and $(y_i - \mu_i)$ represents the contribution of each observation to the log-likelihood of the proposed Poisson model.
 
-For each combination of hyperparameter values in $\mathbf{G}_\text{RF}$,
-model performance is evaluated using $k$-fold cross-validation. In this
-study, Mean Absolute Percentage Error ($\text{MAPE}$) will be used as
-the performance metric. This $k$-fold cross-validation would seek to
-minimize mean $\text{MAPE}$ of the \"folds\", i.e., finding a certain
-$\mathbf{A}^*\in\mathbf{G}_{\text{RF}}$ such that:
-$$\mathbf{A}^* = \underset{\mathbf{A}}{\arg\min} \ (\ \text{mean}( \text{MAPE}(E_{n,m})) \ )$$
-where $\mathbf{A}^*$ is a combination of hyperparameter values,
-$E_{n,m}$ the set of predicted values with forest size $n$ at the $m$-th
-fold, and $\text{MAPE}$ on the set of predicted values $E_{n,m}$, values
-across the $k$ folds. Therefore, the objective would be to find the
-value of $n$ that minimizes $\text{mean}( \text{MAPE}(E_{n,m}))$, the
-mean $\text{MAPE}$ of all training-validation set combinations tried in
-the process.
+For each combination of hyperparameter values in $\mathbf{G}_\text{RF}$, model performance is evaluated using $k$-fold cross-validation. In this study, Mean Absolute Percentage Error ($\text{MAPE}$) will be used as the performance metric. This $k$-fold cross-validation would seek to minimize mean $\text{MAPE}$ of the \"folds\", i.e., finding a certain $\mathbf{A}^*\in\mathbf{G}_{\text{RF}}$ such that: $$\mathbf{A}^* = \underset{\mathbf{A}}{\arg\min} \ (\ \text{mean}( \text{MAPE}(E_{n,m})) \ )$$ where $\mathbf{A}^*$ is a combination of hyperparameter values, $E_{n,m}$ the set of predicted values with forest size $n$ at the $m$-th fold, and $\text{MAPE}$ on the set of predicted values $E_{n,m}$, values across the $k$ folds. Therefore, the objective would be to find the value of $n$ that minimizes $\text{mean}( \text{MAPE}(E_{n,m}))$, the mean $\text{MAPE}$ of all training-validation set combinations tried in the process.
 
+#### RF Regression Hyperparameters
 
-
-![ConvAE Training Loss at Various Epochs. Each panel of the grid is
-labeled \[architecture\]:\[varname\] @ LR \[learning rate\], and present
-training loss (not standardized) on a logarithmic Scale. Selected number
-of epochs training is indicated by the dotted
-line.](figs/AEloss.png){#fig:AEloss width="\\linewidth"}
-
-::: subtable
-0.5
-
-::: {#tab:rfhype}
-  Variable   Batch Size   `n_epochs`   Learning Rate   Code Size      
-
----------- ------------ ------------ --------------- ----------- -- --
-
-  tas        32           380          8e-5            8              
-  pr         32           390          1e-4            8              
-  hwave      32           210          1.5e-4          8              
-  cwave      32           230          1.5e-4          8              
-
-  : RF Regression
-:::
-:::
-
-::: subtable
-0.8
-
-::: {#tab:rfhype}
-  `n_estimators`   `max_depth`   `min_samples_split`   `min_samples_leaf`   `ccp_alpha`
-
----------------- ------------- --------------------- -------------------- -------------
-
-  500              20            2                     1                    0.0
-
-  : RF Regression
-:::
-:::
+| `n_estimators` | `max_depth` | `min_samples_split` | `min_samples_leaf` | `ccp_alpha` |
+|----------------|-------------|---------------------|--------------------|-------------|
+| 500            | 20          | 2                   | 1                  | 0.0         |
 
 ![RF Expected and Observed Grain Yield for Each MLYP Province. In the
 observation scatter, the darker dots are members of the training dataset
