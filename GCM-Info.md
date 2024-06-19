@@ -3,7 +3,7 @@
 The Shared Socioeconomic Pathways outline several different pathways
 based on varying degrees of socio-economic challenges to mitigation and
 adaptation. These scenarios range from sustainable development to
-regional rivalry and fragmentation (Bond, 2022). SSPs are integral to the
+regional rivalry and fragmentation ([Bond, 2022](https://www.sciencedirect.com/science/article/pii/B9780128197660000067)). SSPs are integral to the
 ScenarioMIP activity of CMIP6, providing narratives that guide the
 projection of future emissions and land use in the models. The list of
 SSPs included in this study is reproduced here.
@@ -50,7 +50,7 @@ A full list of the 25 GCMs selected and their information is reproduced here.
 | NorESM2-LM         | NCC                 | CAM4-Oslo                | MICOM                   |
 | UKESM1-0-LL        | NIMS-KMA            | MetUM-HadGEM3-GA7.1      | NEMO-HadGEM3-GO6.0      |
 
-Taylor (2001) proposed a diagram that statistically summarizes how well
+[Taylor (2001)](https://agupubs.onlinelibrary.wiley.com/doi/abs/10.1029/2000JD900719) proposed a diagram that statistically summarizes how well
 geospatial data match each other's patterns in terms of their
 correlation (such as Pearson correlation) and the ratio of their
 variances (therefore standard deviations). In this study, to evaluate
