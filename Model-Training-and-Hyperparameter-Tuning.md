@@ -38,7 +38,7 @@ The ConvAE cross-validation training/validation set is divided at a 9:1 ratio, a
 
 sAE and stAE architectures are implemented with PyTorch and trained separately for each meteorological variable of interest. Each ConvAE is trained with 32-sample batches. Various learning rates are experimented with an excessively large number of epochs that guarantees overfitting with the current sample to observe the behavior of the training and validation sets. The optimal result of this experiment is recorded. Since the resolution of the grid data is not immensely high, 1000 epochs are trained for each ConvAE.
 
-For stAE:pr, sAE:hwave and sAE:cwave, the loss is relatively stable across epochs, and the `n_epochs` at which the certain ConvAE's testing Loss is minimized is in the discrete search space { $ x : x \in \mathbb{N}, x \leq 1000, 10|x $ }. As of stAE:tas, whilst the training losses of both the training and testing datasets decline over time, the loss becomes highly volatile after approximately 400 epochs trained.
+For stAE:pr, sAE:hwave and sAE:cwave, the loss is relatively stable across epochs, and the `n_epochs` at which the certain ConvAE's testing Loss is minimized is in the discrete search space \{ $x : x \in \mathbb{N}, x \leq 1000, 10|x$ \}. As of stAE:tas, whilst the training losses of both the training and testing datasets decline over time, the loss becomes highly volatile after approximately 400 epochs trained.
 
 Final training loop hyperparameters used for each ConvAE are listed in this table below.
 
