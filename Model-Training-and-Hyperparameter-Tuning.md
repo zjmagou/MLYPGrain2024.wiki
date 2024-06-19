@@ -1,5 +1,3 @@
-# Model Training and Hyperparameter Tuning
-
 Before training, `hw_freq` and `cw_freq` data of each case are downscaled to a 50\*50 spatial grid with an annual temporal resolution.
 `tas` and `pr` data are downscaled to a 52\*52 spatial grid on a monthly temporal resolution. Results of 1-to-1 Pearson Correlation performed for each pair of two variables in the input set are collected here
 
@@ -32,7 +30,7 @@ $$
 | \{ $x: 200 ≤ x ≤ 750, 25\|x, x ∈ ℕ$ \}       | {None, 10, 20, 30, 40, 50}     | {2, 4, 6, 8, 10}           | {1, 2, 4}  | {0.0, 0.001, 0.01, 0.1, 0.2} |
 
 
-## Convolutional Autoencoder
+# Convolutional Autoencoder
 
 The ConvAE training/validation set is divided at a 9:1 ratio, and minimum validation loss is computed at each $G_{\text{sAE}}$ and $G_\text{stAE}$, for the respective climate variable. The hyperparameter combination with which the minimum of validation loss is minimized is selected as the final hyperparameters for stAE:pr, sAE:hwave and sAE:cwave. Due to a different behavior of stAE:tas, the combination at which stAE:tas starts stable and gradually becomes volatile is selected for this model. Training losses over epochs at the optimum learning rate of each ConvAE are plotted here.
 
@@ -53,7 +51,7 @@ Final training loop hyperparameters used for each ConvAE are listed in this tabl
 | hwave    | 32         | 210        | 1.5e-4        | 8         |
 | cwave    | 32         | 230        | 1.5e-4        | 8         |
 
-## Random Forest Tuning and Evaluation
+# Random Forest Tuning and Evaluation
 
 $\text{MAPE}$ is a measure of the quality of an estimator. It is comparable across different scales as it quantifies error by percentage
 rather than absolute value. $\text{MAPE}$ assesses prediction error and model accuracy. Mathematically, the $\text{MAPE}$ for a particular
