@@ -1,4 +1,4 @@
-# General Info on Shared Socioeconomic Pathways
+# Shared Socioeconomic Pathways
 
 The Shared Socioeconomic Pathways outline several different pathways
 based on varying degrees of socio-economic challenges to mitigation and
