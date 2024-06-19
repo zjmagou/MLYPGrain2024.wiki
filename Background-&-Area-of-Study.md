@@ -4,6 +4,6 @@ Based on examples of previous studies such as [Ding (2017)](https://www.scienced
 
 Meteorology-wise, the MLYP provinces have a dense network of rivers, natural lakes and reservoirs, and a temperate climate with a significant winter-summer temperature difference [(Tao, 2011)](https://doi.org/10.1007/s10584-011-0144-3). Amongst the provinces of interest, two (Jiangsu and Zhejiang) feature a coastline. The provinces are influenced by stable seasonal precipitation patterns dependent on frontogenesis triggered by interactions between the modified continental arctic and the tropical maritime air masses, such as the the June-July "Meiyu" [(Zhang, 2015)](https://doi.org/10.1016/j.gloplacha.2015.01.002). Recently intensified intense convection weathers and increasing heatwave occurrences show that the MLYP is not spared from anthropogenic climate change.
 
-![study area](https://github.com/zjmagou/MLYPGrain2024/assets/165925089/f28663c9-964b-424a-9906-6e253a47c3d1)
+![area of study](https://github.com/zjmagou/MLYPGrain2024/assets/165925089/c9a21c4a-5f7a-4ff4-82e1-95e2d94ad261)
 
 As in the figure above, our area of study encompass MLYP provinces with a solid fill. Shanghai (CN031) is left out of the study not only because its jurisdictional area is a mega-city (larger than municipal-level cities but significantly smaller than provinces) but also due to its apparent inclination toward a financial-centric, non-agricultural economy.
