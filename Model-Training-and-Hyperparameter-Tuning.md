@@ -30,7 +30,7 @@ $$
 | \{ $x: 200 ≤ x ≤ 750, 25\|x, x ∈ ℕ$ \}       | {None, 10, 20, 30, 40, 50}     | {2, 4, 6, 8, 10}           | {1, 2, 4}  | {0.0, 0.001, 0.01, 0.1, 0.2} |
 
 
-# Convolutional Autoencoder
+# Convolutional Autoencoder Tuning Results
 
 The ConvAE cross-validation training/validation set is divided at a 9:1 ratio, and minimum validation loss is computed at each $G_{\text{sAE}}$ and $G_\text{stAE}$, for the respective climate variable. The hyperparameter combination with which the minimum of validation loss is minimized is selected as the final hyperparameters for stAE:pr, sAE:hwave and sAE:cwave. Due to a different behavior of stAE:tas, the combination at which stAE:tas starts stable and gradually becomes volatile is selected for this model. Training losses over epochs at the optimum learning rate of each ConvAE are plotted here.
 
@@ -51,7 +51,7 @@ Final training loop hyperparameters used for each ConvAE are listed in this tabl
 | hwave    | 32         | 210        | 1.5e-4        | 8         |
 | cwave    | 32         | 230        | 1.5e-4        | 8         |
 
-# Random Forest Tuning and Evaluation
+# Random Forest Tuning Results
 
 For each combination of hyperparameter values in $G_\text{RF}$, model performance is evaluated using $k$-fold cross-validation. In this study, Mean Absolute Percentage Error ($\text{MAPE}$) will be used as the performance metric. This $k$-fold cross-validation would seek to minimize mean $\text{MAPE}$ of the \"folds\", i.e., finding a certain $A^* \in G_{\text{RF}}$ such that: $${A}^* = \underset{A}{\arg\min} \ (\ \text{mean}( \text{MAPE}(E_{n,m})) \ )$$ where ${A}^*$ is a combination of hyperparameter values, $E_{n,m}$ the set of predicted values with forest size $n$ at the $m$-th fold, and $\text{MAPE}$ on the set of predicted values $E_{n,m}$, values across the $k$ folds. Therefore, the objective would be to find the value of $n$ that minimizes $\text{mean}( \text{MAPE}(E_{n,m}))$, the mean $\text{MAPE}$ of all training-validation set combinations tried in the process.
 
