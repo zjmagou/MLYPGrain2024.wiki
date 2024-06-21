@@ -84,13 +84,3 @@ For each combination of hyperparameter values in $G_\text{RF}$, model performanc
 ![rf3d](https://github.com/zjmagou/MLYPGrain2024/assets/165925089/02ea8631-9eaf-4f9f-8739-c6c85709bf32)
 
 RF regression (a) $k$-fold cross-validation criterion (MAPE) and (b) model performance criterion ($D$) over combinations of `n_estimators` (Total Number of Trees) and `max_depth` (Maximum Tree Depth) searched in the hyperparameter optimization process. Other hyperparameters have been optimized. The vertical line denotes selected `n_estimators` and `max_depth`.
-
-# Reconstruction of Historical Grain Yield with Model
-
-![rf](https://github.com/zjmagou/MLYPGrain2024/assets/165925089/1325fd20-3a74-4ac5-a031-563b0648278b)
-
-RF Expected and Observed Grain Yield for Each MLYP Province. In the
-observation scatter, the darker dots are members of the training dataset
-while the lighter are in the testing set. The line represents the
-expected grain yield predicted by the RF
-regressor.
