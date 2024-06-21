@@ -1,3 +1,5 @@
+# Evaluation Statistics
+
 Mean absolute percentage error ($\text{MAPE}$), coefficient of
 determination, explained variance score ($\text{EVar}$), and the Poisson
 deviance ($D$) scores are used for RF performance evaluation. MAPE and
@@ -43,6 +45,10 @@ under the model for the $i$-th observation. The term
 $y_i \log(y_i/\mu_i)$ arises from the log-likelihood of the saturated
 model, and $(y_i - \mu_i)$ represents the contribution of each
 observation to the log-likelihood of the proposed Poisson model.
+
+# Benchmark Models
+
+(B1-FGLS, B2-RF, to be completed)
 
 # Reconstruction of Historical Grain Yield with Model
 
