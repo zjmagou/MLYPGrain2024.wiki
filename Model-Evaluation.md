@@ -43,3 +43,17 @@ under the model for the $i$-th observation. The term
 $y_i \log(y_i/\mu_i)$ arises from the log-likelihood of the saturated
 model, and $(y_i - \mu_i)$ represents the contribution of each
 observation to the log-likelihood of the proposed Poisson model.
+
+# Reconstruction of Historical Grain Yield with Model
+
+![rf](https://github.com/zjmagou/MLYPGrain2024/assets/165925089/1325fd20-3a74-4ac5-a031-563b0648278b)
+
+ConvAE-RF Expected and Observed Grain Yield for Each MLYP Province. In the
+observation scatter, the darker dots are members of the training dataset
+while the lighter are in the testing set. The line represents the
+expected grain yield predicted by the ConvAE-RF
+regressor.
+
+![rf_b2](https://github.com/zjmagou/MLYPGrain2024/assets/165925089/034f3cbd-d5f5-457f-a238-8c946a2c2cc3)
+
+B2-RF Expected and Observed Grain Yield for Each MLYP Province.
